@@ -1,0 +1,71 @@
+"""Check the visible pages and link destinations of the HTML and PDF editions."""
+
+from itertools import groupby
+
+from lxml import html as html_parser
+from pypdf import PdfReader
+
+
+def page_text(page):
+    return " ".join(page.extract_text().split())
+
+
+def check_links(source, pdf, expected):
+    """Each list is the expected reading-order links on one physical page."""
+    tree = html_parser.fromstring(source)
+    sections = tree.xpath("//main/section")
+    reader = PdfReader(pdf)
+    assert len(sections) == len(reader.pages) == len(expected), pdf
+    for number, (section, page, targets) in enumerate(zip(sections, reader.pages, expected), 1):
+        anchors = section.xpath(".//a/@href")
+        assert anchors == targets, (pdf.name, number, anchors, targets)
+        actual = []
+        for annotation in page.get("/Annots", []):
+            link = annotation.get_object()
+            if link.get("/Subtype") != "/Link":
+                continue
+            if "/Dest" in link:
+                name = str(link["/Dest"])
+                target = name.lstrip("/")
+                dest_page = reader.get_destination_page_number(reader.named_destinations[name])
+                matches = tree.xpath("//*[@id=$target]", target=target)
+                assert len(matches) == 1, (pdf.name, target)
+                sheet = matches[0].xpath("ancestor-or-self::section[parent::main]")[0]
+                assert sections.index(sheet) == dest_page, (pdf.name, name, dest_page)
+                actual.append("#" + target)
+            else:
+                actual.append(str(link["/A"]["/URI"]))
+        # Chromium may emit one annotation per line of a wrapped anchor.
+        assert [key for key, _ in groupby(actual)] == [key for key, _ in groupby(targets)], (
+            pdf.name, number, actual, targets
+        )
+        footer = f"{number} / {len(sections)}"
+        assert footer in section.xpath("string(footer)") and footer in page_text(page), (pdf.name, footer)
+
+
+CAREERS = "https://example.org/careers"
+COURSE = "https://example.org/course"
+WORKSHOPS = "https://example.org/workshops"
+ARCHIVE = "https://example.org/archive"
+DIRECTORY_LINKS = [
+    [CAREERS, "#d01", COURSE, "#d02", "#evidence"],
+    [WORKSHOPS, "#d03", CAREERS, COURSE, WORKSHOPS, ARCHIVE, "#follow-up"],
+    ["#overview"],
+]
+
+
+def check_directory(source, pdf):
+    check_links(source, pdf, DIRECTORY_LINKS)
+    pages = PdfReader(pdf).pages
+    for page, routes in [(pages[0], [CAREERS, COURSE]), (pages[1], [WORKSHOPS])]:
+        for route in routes:
+            assert route.removeprefix("https://") in page_text(page), (pdf.name, route)
+    register = page_text(pages[1])
+    for entry in ("D01 · Spoke & Pine", "D02 · Spoke & Pine", "D03 · Juniper"):
+        assert entry in register, (pdf.name, entry)
+    opening_page = page_text(pages[0])
+    for detail in ("2 organizations", "2 confirmed openings", "1 outreach lead",
+                   "31 January 2026", "Fee £25", "Pay rate is unspecified"):
+        assert detail in opening_page, (pdf.name, detail)
+    for detail in ("15.04 km", "supplied straight-line figures", "archived vacancy"):
+        assert detail in register, (pdf.name, detail)

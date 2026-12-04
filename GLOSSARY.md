@@ -34,4 +34,4 @@ An organization or public business contact worth researching or contacting for a
 
 **Confirmed opening**
 
-An opportunity with explicit, current evidence that applications or inquiries are being accepted.
+A specific role, placement, or training opportunity with explicit evidence that a reader can apply or book as of the date checked. One organization can have several confirmed openings.

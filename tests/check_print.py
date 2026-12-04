@@ -9,12 +9,13 @@ from tempfile import TemporaryDirectory
 import time
 
 from pypdf import PdfReader
+from rendered_checks import check_directory
 
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = (
     ("career-guide-book", "workbook.html", 6, "p2"),
-    ("local-opportunity-directory", "directory.html", 2, "follow-up"),
+    ("local-opportunity-directory", "directory.html", 3, "follow-up"),
 )
 SIZES = (
     ("Letter", 612, 792),
@@ -122,7 +123,7 @@ def main():
                 check(label in cover, f"{pdf.name}: missing visible {label} print instructions")
                 check(f'"{destination}"' in output("pdfinfo", "-dests", str(pdf)), f"{pdf.name}: missing internal destination")
                 if skill == "local-opportunity-directory":
-                    check("https://example.org/" in output("pdfinfo", "-url", str(pdf)), f"{pdf.name}: missing external link")
+                    check_directory(html, pdf)
                 print(f"{pdf.name}: {count} pages, {size}, links present")
             if skill == "career-guide-book":
                 pdf = export(browser, folder, "workbook-50-page-fixture", fixture_book(template))
