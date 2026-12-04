@@ -1,6 +1,7 @@
 """Check the visible pages and link destinations of the HTML and PDF editions."""
 
 from itertools import groupby
+import re
 
 from lxml import html as html_parser
 from pypdf import PdfReader
@@ -16,7 +17,21 @@ def check_links(source, pdf, expected):
     sections = tree.xpath("//main/section")
     reader = PdfReader(pdf)
     assert len(sections) == len(reader.pages) == len(expected), pdf
+    ids = [section.get("id") for section in sections]
+    is_directory = len(expected) == 3
+    planned = ["overview", "evidence", "follow-up"] if is_directory else [
+        f"p{number}" for number in range(1, len(expected) + 1)
+    ]
+    assert ids == planned, (pdf.name, ids, planned)
     for number, (section, page, targets) in enumerate(zip(sections, reader.pages, expected), 1):
+        text = page_text(page)
+        for anchor in section.xpath(".//a[starts-with(@href, '#p')]"):
+            target = anchor.get("href")[2:]
+            item = anchor.getparent() if anchor.getparent().tag == "li" else anchor
+            label = " ".join(item.text_content().split())
+            if " · " in label:
+                assert re.search(r" · " + re.escape(target) + r"$", label), (pdf.name, label, target)
+                assert label in text, (pdf.name, label)
         anchors = section.xpath(".//a/@href")
         assert anchors == targets, (pdf.name, number, anchors, targets)
         actual = []
@@ -60,6 +75,14 @@ def check_directory(source, pdf):
     for page, routes in [(pages[0], [CAREERS, COURSE]), (pages[1], [WORKSHOPS])]:
         for route in routes:
             assert route.removeprefix("https://") in page_text(page), (pdf.name, route)
+    tree = html_parser.fromstring(source)
+    for target, printed in [("d01", "D01 · Careers notice, p. 2"),
+                            ("d02", "D02 · Booking notice, p. 2"),
+                            ("d03", "D03 · Workshop information, below")]:
+        anchor, = tree.xpath("//a[@href=$href]", href="#" + target)
+        assert anchor.text_content() == printed, (pdf.name, printed)
+        page_index = 1 if target == "d03" else 0
+        assert printed in page_text(pages[page_index]), (pdf.name, printed)
     register = page_text(pages[1])
     for entry in ("D01 · Spoke & Pine", "D02 · Spoke & Pine", "D03 · Juniper"):
         assert entry in register, (pdf.name, entry)

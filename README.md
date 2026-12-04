@@ -20,7 +20,7 @@ After installation, ask your agent for the guide you want.
 
 [![Three preview pages from the bundled templates showing a workbook cover, a milestone action page, and a local opportunity directory.](docs/assets/print-preview.webp)](docs/assets/print-preview.webp)
 
-The preview uses the bundled [workbook template](skills/career-guide-book/assets/workbook.html) and [directory template](skills/local-opportunity-directory/assets/directory.html), with fictional sample listings.
+This earlier edition illustrates the layouts used by the bundled [workbook template](skills/career-guide-book/assets/workbook.html) and [directory template](skills/local-opportunity-directory/assets/directory.html), with fictional sample listings.
 
 ## Choose a skill
 

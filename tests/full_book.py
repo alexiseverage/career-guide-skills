@@ -30,6 +30,19 @@ def fixture_book(template):
         sales = 60 + 10 * day
         refunds = 29 + day
         close = 200 + sales - refunds
+        # The final lesson stresses a dense paper page with a second reconciliation.
+        detail = ""
+        if day == 23:
+            receipts = [("09:15", 52), ("10:05", 68), ("11:40", 31), ("13:20", 49),
+                        ("14:15", 29), ("15:45", 61)]
+            rows = "".join(f"<tr><td>{at}</td><td>Sale</td><td>£{amount}</td></tr>"
+                           for at, amount in receipts)
+            detail = ('<h3>Check the batch against the till roll</h3>'
+                      '<table><thead><tr><th>Time</th><th>Entry</th><th>Money in</th></tr></thead>'
+                      f'<tbody>{rows}</tbody></table><p>Match each sales slip to one row. '
+                      'The six sales total £290. The £52 return has its own receipt. '
+                      'A returned purchase and a missing slip have different effects on cash. '
+                      'Mark the receipt that explains the difference and save the marked copy.</p>')
         sheet(lesson, f"Count the till · Day {day}",
               f"<p>The shop opened with £200. The sales slips total £{sales}. A customer returned "
               f"a purchase for £{refunds}. The refund receipt is filed separately from the sales slips.</p>"
@@ -37,7 +50,7 @@ def fixture_book(template):
               "<li>Enter the sale as money received.</li><li>Cross-reference the return and deduct it once.</li></ol>"
               f"<h3>Worked example</h3><p>£200 + £{sales} − £{refunds} = £{close}. "
               "A receipt documents why the balance changed. File it next to the entry so a second reader can trace the amount.</p>"
-              f'<p><a href="#p{lesson + 1}">Check the day’s work</a></p>')
+              f'{detail}<p><a href="#p{lesson + 1}">Check the day’s work</a></p>')
         sheet(lesson + 1, f"Reconcile the receipts · Day {day}",
               '<div class="write"><h3>Record the sale and refund</h3><div class="write-line"></div>'
               '<div class="write-line"></div><h3>Closing balance</h3><div class="write-line"></div></div>'

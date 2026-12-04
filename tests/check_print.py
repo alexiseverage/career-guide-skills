@@ -7,6 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import time
 
+from lxml import html as html_parser
 from pypdf import PdfReader
 from full_book import fixture_book, check_full_book
 from rendered_checks import check_directory, check_workbook
@@ -99,9 +100,10 @@ def main():
             template = (args.skills_dir / skill / "assets" / asset).read_text(encoding="utf-8")
             for style in ("warm", "plain"):
                 for size, width, height in SIZES:
-                    html = template
-                    html = html.replace('data-paper="letter"', f'data-paper="{size.lower()}"')
-                    html = html.replace('data-style="warm"', f'data-style="{style}"')
+                    document = html_parser.fromstring(template)
+                    document.set("data-paper", size.lower())
+                    document.set("data-style", style)
+                    html = html_parser.tostring(document, encoding="unicode", doctype="<!doctype html>")
                     pdf = export(browser, folder, f"{skill}-{size}-{style}", html)
                     check_geometry(pdf, count, width, height)
                     label = "US Letter" if size == "Letter" else "A4"
