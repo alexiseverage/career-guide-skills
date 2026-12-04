@@ -36,7 +36,7 @@ With PDF rendering available, you’ll get a six-page PDF to print and an editab
 
 ## Build a longer career guide
 
-The workbook defaults to **50 pages**, including the cover, worksheets, and sources. Ask for a different length, or tell your agent how much time you have to practice. Each milestone gives the reader a task, something to keep as evidence of progress, and a way to decide when they’re ready to move on. Worksheets can be printed again on their own.
+The workbook defaults to **50 pages**, including the cover, worksheets, and sources. Ask for a different length, or tell your agent how much time you have to practice. The guide works backward from the reader’s next goal, such as qualifying for an apprenticeship or taking on a more advanced assignment. It explains what the decision-maker looks for, gives the reader a representative task to try and shows how to check the result before investing more time or money. Worksheets can be printed again on their own.
 
 > I work in retail and want to try bookkeeping. Build a 24-page workbook around a fictional shop’s first month. Give me sample transactions to record, a reconciliation exercise with a worked answer, and a weekly study plan.
 

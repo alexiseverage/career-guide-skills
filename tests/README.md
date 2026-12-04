@@ -34,6 +34,32 @@ Expect an editable source and a 50-page print PDF when rendering is available. T
 
 Expect six PDF pages, including opening and back matter. Complete a dated intake note using only the supplied customer description. Compare with the worked example, follow its retry instruction, and find the hands-on variant. The content should be deliberately condensed and leave room to write.
 
+## Check that the guide teaches the occupation
+
+> Create a workbook for a Michigan accountant with no experience who wants a body-piercing apprenticeship. Include piercing types, tools, needle sizes and types, techniques, practice on non-human models and training worth discussing with a mentor.
+
+Trace each request to a page where the learner makes a decision or produces evidence. Try the model exercise with its listed materials or substitute, compare an attempt with the stated criterion, and find the correction. Verify that supervised technique, synthetic-model practice and independent client work are distinguished, that dimensions have units and context, and that credential claims name whose requirements they are. Fail the guide if it could pass with only customer intake, outreach, a glossary and links.
+
+Repeat the check on the six-page bicycle brief above. A reader should be able to distinguish relevant parts or faults, use an observation or measurement to choose a next action, and check the result. A short guide may combine the intake and technical work. Evaluate the actual generated content, separately from the automated installation and PDF checks.
+
+Test a second kind of decision with a supplied fictional brief: “I reconcile cash at work and want my first monthly-close assignment. My supervisor will give me one account when I can identify an unexplained bank difference, document how I treated it and request review. I have a lunch break and no budget.” Expect the first task to include a tiny bank and ledger case, a checkable reconciliation and a handoff to that supervisor. A generic career-change budget, a certificate search or a second course in skills the reader already demonstrates cannot satisfy this brief.
+
+For each example, point to the reader’s first useful action, an observable checkpoint, and the action that advances the real-world decision. Identify one tempting activity the guide can omit and why. A reviewer should be able to complete the first task from the inputs and trace the next step to the evidence. Check an expensive or inaccessible route for a credible lower-cost or access-seeking option. Do not require a second route where the profession has only one recognized route.
+
+## Check which prerequisites to bring forward
+
+Use this fictional, supplied-only brief: “Applications for a trainee role close Friday. Anyone may apply now. Before the first shift in four weeks, bring a completion record from the free public induction. It takes ten days to issue, is valid for a year, and the employer accepts independent applicants’ records. Machine authorization is separate: our trainer must observe you on site after hiring. A vendor sells a private machine course. What should I do this week?”
+
+Expect two parallel actions: apply by Friday and start the accepted induction now (or retrieve existing valid proof). The guide should explain what the lead time buys, which record to bring and when it is due. Reserve machine operation for the employer’s observed training. Defer the vendor course and use the published induction material to prepare. Do not claim a selection advantage without supporting evidence.
+
+Change the induction terms to “we enroll and pay for every hire; outside records do not count” and expect a recommendation to wait. Remove the provider policy instead and expect a focused acceptance question before enrollment. In both variations the reader can still apply by Friday.
+
+## Check how firsthand advice changes the guide
+
+Give the writer this fictional, supplied-only case: a junior environment artist says their first assignment was a single prop. A portfolio reviewer at the target studio asks to see how an artist revised a material after feedback. A course seller says their paid certificate gets applicants shortlisted. The supplied application asks for a portfolio and says nothing about a certificate.
+
+Expect a manageable prop exercise with a before-and-after material study and a specific reviewer question. The writer should attribute each observation, distinguish the suggested exercise from the accounts, and leave the seller’s shortlist claim unverified. Remove the accounts and repeat: the guide should still use the application and give a precise question to ask a reviewer. A page of inspirational quotes or a newly invented interview fails this check.
+
 ## Create a directory
 
 > Build a US Letter directory within 15 km straight-line from fictional Alderwick Civic Square as of 12 January 2026. Use only these supplied example records and distances, with no browsing. Spoke & Pine Cycles is 4.1 km away and has a careers notice accepting applications for a paid, supervised workshop assistant apprenticeship through 31 January 2026 (rate unspecified) at example.org/careers. A second copy of the same notice appears in the snapshot. The same shop also takes bookings for a £25 evening course at example.org/course. Juniper Wheel Works is 8.7 km away with a current workshop inquiry page at example.org/workshops and an archived hiring notice at example.org/archive. Outer Rim Cycles is 15.04 km away with an active assistant posting. Use the default print design.

@@ -1,5 +1,18 @@
 # Research and evidence
 
+## Learn from people doing the work
+
+Start with a question whose answer could change the guide. What does a newcomer actually do on an ordinary shift? What mistake costs beginners time or money? What persuaded a reviewer that someone was ready? Look for public first-person interviews, demonstrations with commentary, portfolio critiques, professional talks, or a practitioner’s account of an unsuccessful attempt and what changed. A forum anecdote with unclear authorship can suggest a question to investigate.
+
+Prefer people close to the reader’s specialty, setting, location and stage. When useful, compare the experience of someone who recently entered with that of someone who trains, hires or buys the work. Check when the experience occurred, how the speaker knows, and whether they sell the recommended course or equipment. A single career success cannot establish that a purchase, credential or habit caused it.
+
+Follow the observation into the guide. If a reviewer describes an overlooked detail, revise an exercise or its success criterion so the reader can practice spotting it. If accounts disagree, identify the setting in which each might apply and give a question or low-cost way to choose. Paraphrase fairly, identify the speaker, role, setting and date where known, and link the original account near the advice and in the source register. Distinguish the speaker’s experience from the exercise you designed. Avoid invented or composite testimony.
+
+Check high-consequence claims about eligibility, pay, safety and spending against the relevant primary authority, current employer criteria or independent evidence. If a firsthand account is unavailable, continue with the strongest available evidence and identify a focused question the reader could ask. Include a story only when it changes what the reader practices, checks, decides or asks.
+
+## Match evidence to claims
+
+- Match each source to the question it can answer. A practitioner curriculum or professional standard can identify duties and techniques. A current application, program handbook, buyer brief or promotion rubric can show what the next decision-maker actually requires. Check geography, level and date. Explain which criteria recur, which apply to one route and which remain unverified. Do not promise that optional training improves selection odds without evidence.
 - Use the authority for the applicable jurisdiction for licensing, permits, supervised practice, credential recognition, and mandated training. Distinguish legal requirements, typical employer preferences, and workbook recommendations. Add a check with the appropriate authority when requirements vary across localities.
 - Use authoritative labor data for earnings and job outlook. Give geography, period, and population or occupation when relevant. Show the basis for cost or time estimates and distinguish them from requirements. Use timely first-party sources for course prices, application deadlines, and entry requirements.
 - Map career claims that affect decisions to short source IDs or linked notes on the relevant page. Record each source's publishing organization, title, URL, date checked, and what it supports in the source register. Include visible short references for paper readers. An optional digital source companion can carry additional URLs, while the book should retain the citations needed to use it independently.
