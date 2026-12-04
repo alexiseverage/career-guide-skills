@@ -4,13 +4,23 @@ Build a career workbook someone can print, write in, and work through. Research 
 
 Two independently installable [Agent Skills](https://agentskills.io/specification) for career changers and the people guiding them. Use either skill on its own, or pair a workbook with a local directory.
 
+## Choose a print style
+
+The same practice log is shown on US Letter in both built-in styles. Select a page for a closer look.
+
+| Warm Minimalism (default) | Plain print |
+| --- | --- |
+| [![Practice log with a serif title, an olive top rule, and ruled writing space](docs/assets/worksheet-warm.webp)](docs/assets/worksheet-warm.webp) | [![The same practice log with sans-serif headings and black-and-white writing lines](docs/assets/worksheet-plain.webp)](docs/assets/worksheet-plain.webp) |
+
+Both looks ship with each skill. For another aesthetic, name the look you want or explore [Aesthetic Frontend Skills](https://github.com/alexiseverage/aesthetic-frontend-skills).
+
 ## Quick start
 
 ```sh
 npx skills add alexiseverage/career-guide-skills
 ```
 
-Choose a skill and your agent in the [skills CLI](https://skills.sh/docs/cli). Installation has been checked with Codex and Claude Code. While the repository is private, use an account with access.
+Choose a skill and your agent in the [skills CLI](https://skills.sh/docs/cli). Installation has been checked with Codex and Claude Code.
 
 After installation, ask your agent for the guide you want.
 
@@ -20,7 +30,7 @@ After installation, ask your agent for the guide you want.
 
 [![Three preview pages from the bundled templates showing a workbook cover, a milestone action page, and a local opportunity directory.](docs/assets/print-preview.webp)](docs/assets/print-preview.webp)
 
-This earlier edition illustrates the layouts used by the bundled [workbook template](skills/career-guide-book/assets/workbook.html) and [directory template](skills/local-opportunity-directory/assets/directory.html), with fictional sample listings.
+These pages were rendered from the bundled [workbook template](skills/career-guide-book/assets/workbook.html) and [directory template](skills/local-opportunity-directory/assets/directory.html), with fictional sample listings.
 
 ## Choose a skill
 
