@@ -8,9 +8,19 @@ What could you practice this week, and who nearby could help you take the next s
 
 The preview shows pages from the bundled templates. The directory entries pictured are fictional.
 
+## Choose a print style
+
+The same practice log is shown on US Letter in both built-in styles. Select a page for a closer look.
+
+| Warm Minimalism (default) | Plain print |
+| --- | --- |
+| [![Practice log with a serif title, an olive top rule, and ruled writing space](docs/assets/worksheet-warm.webp)](docs/assets/worksheet-warm.webp) | [![The same practice log with sans-serif headings and black-and-white writing lines](docs/assets/worksheet-plain.webp)](docs/assets/worksheet-plain.webp) |
+
+Both looks ship with each skill. For another aesthetic, name the look you want or explore [Aesthetic Frontend Skills](https://github.com/alexiseverage/aesthetic-frontend-skills).
+
 ## Try a six-page workbook
 
-Run this in the project where you use your agent. If the repository is private, sign in to GitHub with an account that has access.
+Run this in the project where you use your agent.
 
 ```sh
 npx skills add alexiseverage/career-guide-skills
@@ -46,7 +56,7 @@ Use the directory on its own or ask for it alongside a workbook for the same car
 
 Both skills produce editable HTML and, when a renderer is available, a print-ready PDF. Letter or A4 sizing follows the intended locale, with US Letter as the fallback. Low-ink layouts, margins for double-sided binding, and space to write keep the pages usable on a home printer.
 
-For a particular look, name a style in your prompt. The optional [Aesthetic Frontend Skills](https://github.com/alexiseverage/aesthetic-frontend-skills) can carry a style such as Art Deco through the typography and page details while preserving grayscale legibility.
+Reference documents and directories inherit the guide’s style, including when you request one later. You can ask for a different look for any individual document.
 
 ## Local installation and development
 

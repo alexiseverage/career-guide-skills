@@ -5,7 +5,7 @@ Use the requested paper size or the usual size at the intended print location. W
 ## Build
 
 - Start from [the editable HTML template](../assets/workbook.html), or use a renderer that can reproduce the structure. Replace the example material. In HTML, assign stable page IDs, use one section per planned page, and update headings, page numbers, contents links, return links, and source references as the structure changes.
-- Set the CSS page size and the printable content minimum height together. The template starts at US Letter with a 9.6 inch content minimum. For A4, use `size: A4` and `--page-content-height: 263mm` with the supplied vertical margins. If those margins change, leave a little tolerance below the resulting printable height.
+- Set the template’s root `data-paper` attribute to `letter` or `a4`. This choice controls the page dimensions, content height, and visible print instructions. Preserve it in the editable HTML. If you adjust the margins, allow a little tolerance below the printable height.
 - Use readable body type at about 11–12 pt, clear heading levels, spare decoration, and dark text on light paper. Keep source notes legible at actual size. Leave generous handwriting room and make labels, checkbox outlines, and rules visible in grayscale. Keep explanations with their examples and labels with the writing space they describe.
 - Keep the editable HTML self-contained with embedded styles, local or embedded graphics if used, and no scripts needed to view or print it. Keep semantic headings, searchable text, and useful link labels. Use system or appropriately licensed fonts and embed fonts when the chosen PDF renderer supports it.
 

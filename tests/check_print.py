@@ -2,17 +2,21 @@
 
 import argparse
 from pathlib import Path
-import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import time
 
+from lxml import html as html_parser
+from pypdf import PdfReader
+from full_book import fixture_book, check_full_book
+from rendered_checks import check_directory, check_workbook
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = (
-    ("career-guide-book", "workbook.html", 6, "p2"),
-    ("local-opportunity-directory", "directory.html", 2, "follow-up"),
+    ("career-guide-book", "workbook.html", 6),
+    ("local-opportunity-directory", "directory.html", 3),
 )
 SIZES = (
     ("Letter", 612, 792),
@@ -23,10 +27,6 @@ SIZES = (
 def check(condition, message):
     if not condition:
         raise RuntimeError(message)
-
-
-def output(*command):
-    return subprocess.check_output(command, text=True)
 
 
 def export(browser, folder, name, html):
@@ -77,53 +77,60 @@ def pdf_is_complete(pdf):
 
 
 def check_geometry(pdf, count, width, height):
-    info = output("pdfinfo", "-f", "1", "-l", str(count), str(pdf))
-    pages = re.search(r"^Pages:\s+(\d+)", info, re.MULTILINE)
-    check(pages and int(pages.group(1)) == count, f"{pdf.name}: expected {count} pages")
-    sizes = re.findall(r"^Page\s+\d+ size:\s+([\d.]+) x ([\d.]+) pts", info, re.MULTILINE)
-    check(len(sizes) == count, f"{pdf.name}: missing page dimensions")
-    for page, (actual_width, actual_height) in enumerate(sizes, 1):
-        matches = abs(float(actual_width) - width) < 1 and abs(float(actual_height) - height) < 1
-        check(matches, f"{pdf.name}: incorrect paper size on page {page}")
-
-
-def fixture_book(template):
-    before, remainder = template.split("  <main>", 1)
-    _, after = remainder.split("  </main>", 1)
-    pages = [
-        f'<section class="page" id="fixture-{page}"><div><h2>Page {page}</h2>'
-        '<p>Fictional workbook pagination fixture.</p></div>'
-        f'<footer><span>Print smoke test</span><span>{page} / 50</span></footer></section>'
-        for page in range(1, 51)
-    ]
-    return f"{before}<main>{''.join(pages)}</main>{after}"
+    pages = PdfReader(pdf).pages
+    check(len(pages) == count, f"{pdf.name}: expected {count} pages")
+    for number, page in enumerate(pages, 1):
+        box = page.mediabox
+        matches = abs(float(box.width) - width) < 1 and abs(float(box.height) - height) < 1
+        check(matches, f"{pdf.name}: incorrect paper size on page {number}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", default="chromium", help="Chromium executable")
+    parser.add_argument("--skills-dir", type=Path, default=ROOT / "skills", help="Root of the skill folders under test")
+    parser.add_argument("--save-to", type=Path, help="Keep verified HTML and PDFs here for visual inspection")
     args = parser.parse_args()
     browser = shutil.which(args.browser)
-    if not browser or not shutil.which("pdfinfo"):
-        parser.error("A Chromium browser and Poppler pdfinfo are required.")
+    if not browser:
+        parser.error("A Chromium browser is required.")
     with TemporaryDirectory(prefix="career-guide-print-") as temporary:
         folder = Path(temporary).resolve()
-        for skill, asset, count, destination in ASSETS:
-            template = (ROOT / "skills" / skill / "assets" / asset).read_text(encoding="utf-8")
-            for size, width, height in SIZES:
-                html = template
-                if size == "A4":
-                    html = html.replace("size: letter;", "size: A4;").replace("9.6in", "263mm")
-                pdf = export(browser, folder, f"{skill}-{size}", html)
-                check_geometry(pdf, count, width, height)
-                check(f'"{destination}"' in output("pdfinfo", "-dests", str(pdf)), f"{pdf.name}: missing internal destination")
-                if skill == "local-opportunity-directory":
-                    check("https://example.org/" in output("pdfinfo", "-url", str(pdf)), f"{pdf.name}: missing external link")
-                print(f"{pdf.name}: {count} pages, {size}, links present")
+        for skill, asset, count in ASSETS:
+            template = (args.skills_dir / skill / "assets" / asset).read_text(encoding="utf-8")
+            for style in ("warm", "plain"):
+                for size, width, height in SIZES:
+                    document = html_parser.fromstring(template)
+                    document.set("data-paper", size.lower())
+                    document.set("data-style", style)
+                    html = html_parser.tostring(document, encoding="unicode", doctype="<!doctype html>")
+                    pdf = export(browser, folder, f"{skill}-{size}-{style}", html)
+                    check_geometry(pdf, count, width, height)
+                    label = "US Letter" if size == "Letter" else "A4"
+                    cover = " ".join(PdfReader(pdf).pages[0].extract_text().split())
+                    check(label in cover, f"{pdf.name}: missing visible {label} print instructions")
+                    if skill == "local-opportunity-directory":
+                        check_directory(html, pdf)
+                    else:
+                        check_workbook(html, pdf)
+                    names = [str(font.get_object().get("/BaseFont")) for font in
+                             PdfReader(pdf).pages[0]["/Resources"]["/Font"].get_object().values()]
+                    check(any("Georgia" in name or "Serif" in name or "Times" in name for name in names) == (style == "warm"),
+                          f"{pdf.name}: unexpected heading typeface {names}")
+                    print(f"{pdf.name}: {count} pages, {size}, links present")
             if skill == "career-guide-book":
-                pdf = export(browser, folder, "workbook-50-page-fixture", fixture_book(template))
+                html = fixture_book(template)
+                pdf = export(browser, folder, "workbook-50-page-fixture", html)
+                check_full_book(html, pdf)
                 check_geometry(pdf, 50, 612, 792)
+                reader = PdfReader(pdf)
+                check("Practice log" in reader.pages[48].extract_text(), "Expected the reusable worksheet on page 49")
                 print(f"{pdf.name}: 50 pages, Letter")
+        if args.save_to:
+            args.save_to.mkdir(parents=True, exist_ok=True)
+            for artifact in folder.iterdir():
+                if artifact.suffix in {".html", ".pdf"}:
+                    shutil.copy2(artifact, args.save_to / artifact.name)
 
 
 if __name__ == "__main__":

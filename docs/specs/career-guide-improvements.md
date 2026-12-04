@@ -75,8 +75,4 @@ Publishing the repository or this issue, pushing commits, sending outreach, and 
 
 ## Further Notes
 
-The README polish and skills.sh configuration are already committed locally. The glossary, paired-guide decision, reader scenarios, and companion-style instructions have local edits. Treat them as starting material. The two standalone skills and their separate print outputs are intentional design decisions.
-
-The three-choice menu and Warm Minimalism preset are the proposed visual direction. The one-time style offer, companion inheritance, and optional physical-paper trial are settled decisions. Implement the print and packaging fixes first, then the workbook and directory behavior, followed by the preset and its README preview.
-
-Use the `ready-for-agent` label when the issue is published.
+The workbook, directory, print, and packaging changes shipped in [PR #12](https://github.com/alexiseverage/career-guide-skills/pull/12). The side-by-side worksheet preview shipped in [PR #13](https://github.com/alexiseverage/career-guide-skills/pull/13). The collection keeps both skills independently installable and their printed documents separately usable, as described in the [packaging decision](../adr/0001-standalone-skills.md) and [paired outreach decision](../adr/0002-connect-practice-to-outreach.md).
