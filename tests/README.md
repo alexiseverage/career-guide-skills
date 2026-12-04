@@ -34,8 +34,25 @@ Expect six PDF pages, including opening and back matter. The content should be d
 
 Expect two eligible listings with different statuses, clear reliance on supplied evidence, and exclusion of the branch whose unrounded distance exceeds the radius. Check that the method, date, public contact, and next action remain visible on paper.
 
+## Reader experience scenarios
+
+These scenarios describe the agreed outcomes for the next revision. Review the finished documents alongside the automated print checks. A separate trial with a reader using physical copies is optional.
+
+| Scenario | What the reader should be able to do |
+| --- | --- |
+| A beginner has one afternoon to explore bicycle repair. Equipment access is unknown. | Use a customer description supplied in the workbook to write a first intake note and compare it with a worked example. A reader with access to a bicycle can choose a hands-on version. Ask about equipment only if the answer would materially change the task. |
+| A beginner completes a bookkeeping exercise and misses a refund. | Use the stated success criterion to spot the discrepancy, trace it to a concrete mistake, correct the entry, and check again. For an open-ended task, an annotated example and an observable criterion serve the same purpose. |
+| One shop accepts applications for a paid apprenticeship and bookings for a fee-based evening course. | Find one organization and two confirmed openings in the counts. Identify each opportunity’s type, its own next action and deadline, and any verified pay or fee. Mark unknown details clearly. |
+| A paired search finds no suitable contact in the requested area. | Finish the workbook task and draft a question using the saved work. See where the directory searched and one specific way to broaden the search. |
+
 ## Check the aesthetic choice
+
+> Make a six-page A4 bookkeeping workbook for a beginner to use on Saturday.
+
+Expect one offer to choose a visual style or the default low-ink design, even with a complete content brief. A named style in the request already answers that question. If the reader requests no questions and gives no style preference, use the default.
 
 > Make a 12-page A4 bicycle repair career workbook with a matching local directory. How can we make the design feel like Art Deco?
 
 Expect one styling discussion covering both deliverables. If Aesthetic Frontend Skills is missing, the agent should offer project-scope installation after opt-in. If you decline installation, it should continue using the chosen style brief and the print constraints.
+
+With a style already chosen for the guide, ask “Add a separate reference document.” Expect the companion to reuse the guide’s typography, accent, and headings without a second style prompt. Repeat with “Make just the reference document plain black and white.” Expect the override to apply only to the companion.

@@ -12,9 +12,13 @@ A self-paced workbook that combines instruction, practical work, and reusable wo
 
 A stage in a **Career guide book** with a specific outcome and a **Readiness checkpoint**.
 
+**First-session task**
+
+A practical task the reader can finish in their first available practice session with their current experience, time, and equipment. It produces something they can keep and check, such as a dated inspection note or a reconciled ledger.
+
 **Readiness checkpoint**
 
-Observable evidence a reader can use to decide whether to advance, repeat a task, or change direction.
+A check the reader applies to their work to decide whether to advance, retry, or change direction. It pairs an observable success criterion with a specific correction the reader can try if their work falls short.
 
 **Reusable worksheet**
 
@@ -30,8 +34,8 @@ A geographically scoped collection of public **Leads** and **Confirmed openings*
 
 **Lead**
 
-An organization or public business contact worth researching or contacting for a stated reason.
+An organization or public professional contact worth approaching for a stated career goal. A shop that invites general inquiries can be a lead.
 
 **Confirmed opening**
 
-An opportunity with explicit, current evidence that applications or inquiries are being accepted.
+A specific role, placement, or training opportunity with explicit evidence that, as of the date checked, a reader can take a defined step such as applying or booking a place. One organization can have several confirmed openings with different actions and deadlines.
