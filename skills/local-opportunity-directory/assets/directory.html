@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-paper="letter">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,11 @@
       size: letter;
       margin: .58in .62in .65in;
     }
+    @page a4 { size: A4; }
+    html[data-paper="a4"] { --page-content-height: 263mm; }
+    html[data-paper="a4"] .page { page: a4; }
+    .paper-a4, html[data-paper="a4"] .paper-letter { display: none; }
+    html[data-paper="a4"] .paper-a4 { display: inline; }
     @page :left { margin-right: .9in; }
     @page :right { margin-left: .9in; }
 
@@ -62,7 +67,7 @@
         <h1 id="title">Bicycle repair shops near Alderwick</h1>
         <p class="intro">Sample directory covering 15 km straight-line from Alderwick Civic Square, checked on 12 January 2026. This page demonstrates an evidence structure using invented businesses and locations.</p>
         <p><strong>Results</strong> · One confirmed opening and one lead in the sample data. Groups are sorted by straight-line distance.</p>
-        <p><strong>Print</strong> · US Letter at actual size. Flip on the long edge for duplex printing.</p>
+        <p><strong>Print</strong> · <span class="paper-letter">US Letter</span><span class="paper-a4">A4</span> at actual size. Flip on the long edge for duplex printing.</p>
 
         <h2>Confirmed openings</h2>
         <article class="listing" aria-labelledby="opening">

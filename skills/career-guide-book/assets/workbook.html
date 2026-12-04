@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-paper="letter">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,11 @@
       size: letter;
       margin: .58in .62in .65in;
     }
+    @page a4 { size: A4; }
+    html[data-paper="a4"] { --page-content-height: 263mm; }
+    html[data-paper="a4"] .page { page: a4; }
+    .paper-a4, html[data-paper="a4"] .paper-letter { display: none; }
+    html[data-paper="a4"] .paper-a4 { display: inline; }
     @page :left { margin-right: .95in; }
     @page :right { margin-left: .95in; }
 
@@ -73,7 +78,7 @@
           <h2>Take the first step</h2>
           <p>Set aside a notebook for practice. Write down one repair skill you want to learn and one bicycle you have permission to inspect.</p>
         </div>
-        <p>Print on US Letter at actual size. For duplex printing, flip on the long edge. Copy the practice log as needed.</p>
+        <p>Print on <span class="paper-letter">US Letter</span><span class="paper-a4">A4</span> at actual size. For duplex printing, flip on the long edge. Copy the practice log as needed.</p>
       </div>
       <footer><a href="#p2">Milestone map</a><span>1 / 6</span></footer>
     </section>

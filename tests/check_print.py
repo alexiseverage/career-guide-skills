@@ -8,6 +8,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 import time
 
+from pypdf import PdfReader
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = (
@@ -112,10 +114,12 @@ def main():
             template = (ROOT / "skills" / skill / "assets" / asset).read_text(encoding="utf-8")
             for size, width, height in SIZES:
                 html = template
-                if size == "A4":
-                    html = html.replace("size: letter;", "size: A4;").replace("9.6in", "263mm")
+                html = html.replace('data-paper="letter"', f'data-paper="{size.lower()}"')
                 pdf = export(browser, folder, f"{skill}-{size}", html)
                 check_geometry(pdf, count, width, height)
+                label = "US Letter" if size == "Letter" else "A4"
+                cover = " ".join(PdfReader(pdf).pages[0].extract_text().split())
+                check(label in cover, f"{pdf.name}: missing visible {label} print instructions")
                 check(f'"{destination}"' in output("pdfinfo", "-dests", str(pdf)), f"{pdf.name}: missing internal destination")
                 if skill == "local-opportunity-directory":
                     check("https://example.org/" in output("pdfinfo", "-url", str(pdf)), f"{pdf.name}: missing external link")
