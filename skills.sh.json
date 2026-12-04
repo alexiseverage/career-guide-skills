@@ -1,0 +1,15 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Career workbooks",
+      "description": "Build a printable career guide with practice tasks, milestones, and worksheets.",
+      "skills": ["career-guide-book"]
+    },
+    {
+      "title": "Local opportunities",
+      "description": "Find nearby employers and training providers, check openings, and plan outreach.",
+      "skills": ["local-opportunity-directory"]
+    }
+  ]
+}

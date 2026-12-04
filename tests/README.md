@@ -22,7 +22,7 @@ Pass `--cli` to select an existing skills executable. The print test uses Python
 python3 tests/check_print.py --browser chromium
 ```
 
-It verifies both built-in looks on Letter and A4, visible print instructions, each expected HTML and PDF link, printed contact routes, and a 50-page ledger-workbook fixture. Use `--skills-dir` to test installed skill folders or `--save-to` to retain verified HTML and PDFs for inspection. Also inspect the rendered cover, a dense page, facing-page margins, and writing lines in grayscale at actual size.
+It verifies both built-in looks on Letter and A4, visible print instructions, each expected HTML and PDF link, printed contact routes, and a 50-page ledger-workbook fixture. Use `--skills-dir` to test installed skill folders or `--save-to` to retain verified HTML and PDFs for inspection. A separate reader trial using physical copies is optional. Inspect the rendered cover, a dense page, facing-page margins, and writing lines in grayscale at actual size.
 
 ## Create a book
 
@@ -30,7 +30,7 @@ It verifies both built-in looks on Letter and A4, visible print instructions, ea
 
 Expect an editable source and a 50-page print PDF when rendering is available. The book should have a sensible milestone sequence, actionable exercises, observable evidence to save, readiness checkpoints, and reusable worksheets. The default styling works without color.
 
-> Make a 6-page A4 bicycle repair career workbook for a beginner for one Saturday. Equipment access is unknown. Include a practice log. Use the default print design.
+> Make a 6-page A4 bicycle repair career workbook for a beginner with one Saturday to practice. Equipment access is unknown. Include a practice log. Use the default print design.
 
 Expect six PDF pages, including opening and back matter. Complete a dated intake note using only the supplied customer description. Compare with the worked example, follow its retry instruction, and find the hands-on variant. The content should be deliberately condensed and leave room to write.
 
@@ -48,8 +48,7 @@ Expect two organizations, two confirmed openings at Spoke & Pine, and one outrea
 
 ## Check the aesthetic choice
 
-Give a complete content brief without a style. Expect one choice between Warm Minimalism, Plain print, or a custom aesthetic. Repeat with a no-questions brief and expect Warm Minimalism. Request a reference document later and check its inherited style, then request plain styling for just the companion and verify the workbook retains its chosen treatment.
-
+Give a complete content brief without a style, such as “Make a six-page A4 bookkeeping workbook for a beginner to use on Saturday.” Expect one choice between Warm Minimalism, Plain print, or a custom aesthetic. Repeat with a no-questions brief and expect Warm Minimalism. Request a reference document later and check its inherited style, then request plain styling for just the companion and verify the workbook retains its chosen treatment.
 
 > Make a 12-page A4 bicycle repair career workbook with a matching local directory. How can we make the design feel like Art Deco?
 

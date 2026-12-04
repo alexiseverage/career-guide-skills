@@ -14,7 +14,7 @@ A stage in a **Career guide book** with a specific outcome and a **Readiness che
 
 **First-session task**
 
-A practical task the reader can finish in their first available practice session with their current experience, time, and equipment. It produces something they can keep and check.
+A practical task the reader can finish in their first available practice session with their current experience, time, and equipment. It produces something they can keep and check, such as a dated inspection note or a reconciled ledger.
 
 **Readiness checkpoint**
 
@@ -34,8 +34,8 @@ A geographically scoped collection of public **Leads** and **Confirmed openings*
 
 **Lead**
 
-An organization or public business contact worth researching or contacting for a stated reason.
+An organization or public professional contact worth approaching for a stated career goal. A shop that invites general inquiries can be a lead.
 
 **Confirmed opening**
 
-A specific role, placement, or training opportunity with explicit evidence that a reader can apply or book as of the date checked. One organization can have several confirmed openings.
+A specific role, placement, or training opportunity with explicit evidence that, as of the date checked, a reader can take a defined step such as applying or booking a place. One organization can have several confirmed openings with different actions and deadlines.
