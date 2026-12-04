@@ -1,18 +1,27 @@
 <!doctype html>
-<html lang="en" data-paper="letter">
+<html lang="en" data-paper="letter" data-style="warm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Local Bicycle Repair Opportunities — Template</title>
   <style>
     :root {
-      --ink: #22241f;
-      --muted: #4c5148;
-      --accent: #435534;
-      --rule: #737a6d;
+      --ink: #312e29;
+      --muted: #56534c;
+      --accent: #545b37;
+      --rule: #827f73;
       --page-content-height: 9.6in;
     }
 
+    html[data-style="plain"] {
+      --ink: #161616;
+      --muted: #343434;
+      --accent: #161616;
+      --rule: #666;
+    }
+    html[data-style="warm"] h1, html[data-style="warm"] h2 { font-family: Georgia, "Times New Roman", serif; }
+    html[data-style="warm"] .eyebrow { border-top: 2px solid var(--accent); padding-top: .13in; }
+    html[data-style="plain"] h1, html[data-style="plain"] h2 { font-family: system-ui, sans-serif; }
     @page {
       size: letter;
       margin: .58in .62in .65in;

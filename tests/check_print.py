@@ -113,20 +113,26 @@ def main():
         folder = Path(temporary).resolve()
         for skill, asset, count, destination in ASSETS:
             template = (ROOT / "skills" / skill / "assets" / asset).read_text(encoding="utf-8")
-            for size, width, height in SIZES:
-                html = template
-                html = html.replace('data-paper="letter"', f'data-paper="{size.lower()}"')
-                pdf = export(browser, folder, f"{skill}-{size}", html)
-                check_geometry(pdf, count, width, height)
-                label = "US Letter" if size == "Letter" else "A4"
-                cover = " ".join(PdfReader(pdf).pages[0].extract_text().split())
-                check(label in cover, f"{pdf.name}: missing visible {label} print instructions")
-                check(f'"{destination}"' in output("pdfinfo", "-dests", str(pdf)), f"{pdf.name}: missing internal destination")
-                if skill == "local-opportunity-directory":
-                    check_directory(html, pdf)
-                else:
-                    check_workbook(html, pdf)
-                print(f"{pdf.name}: {count} pages, {size}, links present")
+            for style in ("warm", "plain"):
+                for size, width, height in SIZES:
+                    html = template
+                    html = html.replace('data-paper="letter"', f'data-paper="{size.lower()}"')
+                    html = html.replace('data-style="warm"', f'data-style="{style}"')
+                    pdf = export(browser, folder, f"{skill}-{size}-{style}", html)
+                    check_geometry(pdf, count, width, height)
+                    label = "US Letter" if size == "Letter" else "A4"
+                    cover = " ".join(PdfReader(pdf).pages[0].extract_text().split())
+                    check(label in cover, f"{pdf.name}: missing visible {label} print instructions")
+                    check(f'"{destination}"' in output("pdfinfo", "-dests", str(pdf)), f"{pdf.name}: missing internal destination")
+                    if skill == "local-opportunity-directory":
+                        check_directory(html, pdf)
+                    else:
+                        check_workbook(html, pdf)
+                    names = [str(font.get_object().get("/BaseFont")) for font in
+                             PdfReader(pdf).pages[0]["/Resources"]["/Font"].get_object().values()]
+                    check(any("Georgia" in name or "Serif" in name or "Times" in name for name in names) == (style == "warm"),
+                          f"{pdf.name}: unexpected heading typeface {names}")
+                    print(f"{pdf.name}: {count} pages, {size}, links present")
             if skill == "career-guide-book":
                 pdf = export(browser, folder, "workbook-50-page-fixture", fixture_book(template))
                 check_geometry(pdf, 50, 612, 792)

@@ -1,18 +1,27 @@
 <!doctype html>
-<html lang="en" data-paper="letter">
+<html lang="en" data-paper="letter" data-style="warm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bicycle Repair Career Workbook — Template</title>
   <style>
     :root {
-      --ink: #202724;
-      --muted: #4c5550;
-      --accent: #294d40;
-      --rule: #737a76;
+      --ink: #312e29;
+      --muted: #56534c;
+      --accent: #545b37;
+      --rule: #827f73;
       --page-content-height: 9.6in;
     }
 
+    html[data-style="plain"] {
+      --ink: #161616;
+      --muted: #343434;
+      --accent: #161616;
+      --rule: #666;
+    }
+    html[data-style="warm"] h1, html[data-style="warm"] h2 { font-family: Georgia, "Times New Roman", serif; }
+    html[data-style="warm"] .eyebrow { border-top: 2px solid var(--accent); padding-top: .13in; }
+    html[data-style="plain"] h1, html[data-style="plain"] h2 { font-family: system-ui, sans-serif; }
     @page {
       size: letter;
       margin: .58in .62in .65in;
@@ -28,7 +37,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: white; font: 11.5pt/1.46 system-ui, sans-serif; }
     h1, h2, h3 { margin: 0; line-height: 1.16; break-after: avoid; }
-    h1, h2 { font-family: Georgia, serif; font-weight: 600; }
+    h1, h2 { font-weight: 600; }
     h1 { font-size: 38pt; max-width: 14ch; }
     h2 { font-size: 27pt; }
     h3 { font-size: 13pt; margin-top: 1.35rem; }
