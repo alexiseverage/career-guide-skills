@@ -69,3 +69,15 @@ def check_directory(source, pdf):
         assert detail in opening_page, (pdf.name, detail)
     for detail in ("15.04 km", "supplied straight-line figures", "archived vacancy"):
         assert detail in register, (pdf.name, detail)
+
+WORKBOOK_LINKS = [["#p2"], ["#p3", "#p4", "#p5", "#p6"], ["#p4", "#p2"],
+                  ["#p5", "#p2"], ["#p2"], ["#p2"]]
+
+
+def check_workbook(source, pdf):
+    check_links(source, pdf, WORKBOOK_LINKS)
+    pages = PdfReader(pdf).pages
+    for page, phrases in [(0, ["20-minute intake note"]), (2, ["Fictional customer report", "front basket"]),
+                          (3, ["If a detail is missing", "If all three match"])]:
+        for phrase in phrases:
+            assert phrase in page_text(pages[page]), (pdf.name, phrase)

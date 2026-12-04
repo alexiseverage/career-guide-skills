@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import time
 
 from pypdf import PdfReader
-from rendered_checks import check_directory
+from rendered_checks import check_directory, check_workbook
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,6 +124,8 @@ def main():
                 check(f'"{destination}"' in output("pdfinfo", "-dests", str(pdf)), f"{pdf.name}: missing internal destination")
                 if skill == "local-opportunity-directory":
                     check_directory(html, pdf)
+                else:
+                    check_workbook(html, pdf)
                 print(f"{pdf.name}: {count} pages, {size}, links present")
             if skill == "career-guide-book":
                 pdf = export(browser, folder, "workbook-50-page-fixture", fixture_book(template))

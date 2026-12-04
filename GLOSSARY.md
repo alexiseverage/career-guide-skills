@@ -12,9 +12,13 @@ A self-paced workbook that combines instruction, practical work, and reusable wo
 
 A stage in a **Career guide book** with a specific outcome and a **Readiness checkpoint**.
 
+**First-session task**
+
+A practical task the reader can finish in their first available practice session with their current experience, time, and equipment. It produces something they can keep and check.
+
 **Readiness checkpoint**
 
-Observable evidence a reader can use to decide whether to advance, repeat a task, or change direction.
+A check the reader applies to their work to decide whether to advance, retry, or change direction. It pairs an observable success criterion with a specific correction the reader can try if their work falls short.
 
 **Reusable worksheet**
 
