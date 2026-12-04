@@ -1,6 +1,6 @@
 # Listing structure
 
-Open with the directory's purpose, public origin or area, distance method and units, the date checked, and a short explanation of how to use the directory. Count distinct organizations and distinct confirmed openings separately, give the lead count, and note what the research covered. Describe the result as exhaustive only when coverage can be demonstrated.
+Open with the directory's purpose, public origin or area, distance method and units, the date checked, and a short explanation of how to use the directory. Count distinct organizations and distinct confirmed openings separately. Give the lead count and note what the research covered. Describe the result as exhaustive only when coverage can be demonstrated.
 
 Group candidates by evidence and career relevance. A useful order is confirmed openings, high-fit leads, and other leads with a clear case for contacting them. Where useful, put unresolved candidates in a separate research queue and exclude them from the verified counts. Within a group, use a declared sort such as proximity or application deadline.
 
