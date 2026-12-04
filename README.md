@@ -20,7 +20,7 @@ After installation, ask your agent for the guide you want.
 
 [![Three preview pages from the bundled templates showing a workbook cover, a milestone action page, and a local opportunity directory.](docs/assets/print-preview.webp)](docs/assets/print-preview.webp)
 
-The preview uses the bundled [workbook template](skills/career-guide-book/assets/workbook.html) and [directory template](skills/local-opportunity-directory/assets/directory.html), with fictional sample listings.
+This earlier edition illustrates the layouts used by the bundled [workbook template](skills/career-guide-book/assets/workbook.html) and [directory template](skills/local-opportunity-directory/assets/directory.html), with fictional sample listings.
 
 ## Choose a skill
 
@@ -40,7 +40,7 @@ Use [`local-opportunity-directory`](skills/local-opportunity-directory/SKILL.md)
 
 Both skills default to a **print-ready PDF and editable HTML**. They use Letter or A4 for the intended print locale, with US Letter as the fallback. Low-ink pages, duplex binding margins, clear page numbers, and writing space make the result practical on a home printer.
 
-Name a visual style in your prompt to opt in. With [Aesthetic Frontend Skills](https://github.com/alexiseverage/aesthetic-frontend-skills), the guide can translate a style like Art Deco into type, accents, and simple motifs that still read well in grayscale.
+Choose built-in Warm Minimalism or Plain print, or name a custom aesthetic. The guide’s style carries over to companion documents unless you request another look. With [Aesthetic Frontend Skills](https://github.com/alexiseverage/aesthetic-frontend-skills), the guide can translate a style like Art Deco into type, accents, and simple motifs that still read well in grayscale.
 
 ## Compatibility and development
 
